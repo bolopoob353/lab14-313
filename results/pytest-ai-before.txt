@@ -1,0 +1,136 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bolopoo/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bolopoo/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 40 items
+
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[a@b.co] PASSED [  2%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[user@example.com] PASSED [  5%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[first.last@mail.example.org] PASSED [  7%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[x@y.z] PASSED [ 10%]
+tests_ai/test_validators.py::test_email_R1_no_at_sign_returns_false PASSED [ 12%]
+tests_ai/test_validators.py::test_email_R1_boundary_exactly_one_at_returns_true PASSED [ 15%]
+tests_ai/test_validators.py::test_email_R1_boundary_two_at_signs_returns_false FAILED [ 17%]
+tests_ai/test_validators.py::test_email_R1_error_two_at_signs_separated_returns_false FAILED [ 20%]
+tests_ai/test_validators.py::test_email_R1_error_many_at_signs_returns_false FAILED [ 22%]
+tests_ai/test_validators.py::test_email_R1_error_only_at_sign_returns_false FAILED [ 25%]
+tests_ai/test_validators.py::test_email_R1_error_empty_string_returns_false PASSED [ 27%]
+tests_ai/test_validators.py::test_email_R2_boundary_one_dot_in_domain_returns_true PASSED [ 30%]
+tests_ai/test_validators.py::test_email_R2_boundary_multiple_dots_in_domain_returns_true PASSED [ 32%]
+tests_ai/test_validators.py::test_email_R2_error_no_dot_in_domain_returns_false FAILED [ 35%]
+tests_ai/test_validators.py::test_email_R2_error_dot_only_before_at_returns_false FAILED [ 37%]
+tests_ai/test_validators.py::test_email_R2_error_trailing_at_no_domain_returns_false FAILED [ 40%]
+tests_ai/test_validators.py::test_email_R3_boundary_single_char_local_part_returns_true PASSED [ 42%]
+tests_ai/test_validators.py::test_email_R3_error_empty_local_part_returns_false FAILED [ 45%]
+tests_ai/test_validators.py::test_email_R3_error_empty_local_part_with_subdomain_returns_false FAILED [ 47%]
+tests_ai/test_validators.py::test_email_R4_error_test_com_domain_returns_false PASSED [ 50%]
+tests_ai/test_validators.py::test_email_R4_error_test_com_with_dotted_local_returns_false PASSED [ 52%]
+tests_ai/test_validators.py::test_email_R4_boundary_similar_domain_not_blocked_returns_true PASSED [ 55%]
+tests_ai/test_validators.py::test_email_R4_boundary_longer_domain_ending_like_test_com_returns_true PASSED [ 57%]
+tests_ai/test_validators.py::test_password_weak_empty_string PASSED      [ 60%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_letters_and_digits PASSED [ 62%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_only_letters PASSED [ 65%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_only_digits PASSED [ 67%]
+tests_ai/test_validators.py::test_password_weak_single_char PASSED       [ 70%]
+tests_ai/test_validators.py::test_password_medium_boundary_length_8_only_letters PASSED [ 72%]
+tests_ai/test_validators.py::test_password_medium_boundary_length_8_only_digits PASSED [ 75%]
+tests_ai/test_validators.py::test_password_medium_long_only_letters PASSED [ 77%]
+tests_ai/test_validators.py::test_password_medium_long_only_digits PASSED [ 80%]
+tests_ai/test_validators.py::test_password_medium_only_uppercase_letters_no_digit PASSED [ 82%]
+tests_ai/test_validators.py::test_password_medium_error_symbols_only_no_digit_no_letter PASSED [ 85%]
+tests_ai/test_validators.py::test_password_medium_letters_and_symbols_without_digit PASSED [ 87%]
+tests_ai/test_validators.py::test_password_medium_digits_and_symbols_without_letter PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strong_boundary_length_8_letters_and_digits PASSED [ 92%]
+tests_ai/test_validators.py::test_password_strong_boundary_length_8_digit_first_then_letters PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strong_mixed_case_and_digits_long PASSED [ 97%]
+tests_ai/test_validators.py::test_password_strong_with_symbols_letters_and_digit PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_email_R1_boundary_two_at_signs_returns_false _______________
+
+    def test_email_R1_boundary_two_at_signs_returns_false():
+        # Одоогийн код '@' байгаа эсэхийг л шалгадаг тул унах төлөвтэй
+>       assert is_valid_email("a@@b.co") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@@b.co')
+
+tests_ai/test_validators.py:46: AssertionError
+___________ test_email_R1_error_two_at_signs_separated_returns_false ___________
+
+    def test_email_R1_error_two_at_signs_separated_returns_false():
+>       assert is_valid_email("a@b@c.co") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c.co')
+
+tests_ai/test_validators.py:50: AssertionError
+_______________ test_email_R1_error_many_at_signs_returns_false ________________
+
+    def test_email_R1_error_many_at_signs_returns_false():
+>       assert is_valid_email("a@b@c@d.co") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b@c@d.co')
+
+tests_ai/test_validators.py:54: AssertionError
+________________ test_email_R1_error_only_at_sign_returns_false ________________
+
+    def test_email_R1_error_only_at_sign_returns_false():
+>       assert is_valid_email("@") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@')
+
+tests_ai/test_validators.py:58: AssertionError
+______________ test_email_R2_error_no_dot_in_domain_returns_false ______________
+
+    def test_email_R2_error_no_dot_in_domain_returns_false():
+        # Код '.' шалгадаггүй тул унах төлөвтэй
+>       assert is_valid_email("a@b") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a@b')
+
+tests_ai/test_validators.py:76: AssertionError
+_____________ test_email_R2_error_dot_only_before_at_returns_false _____________
+
+    def test_email_R2_error_dot_only_before_at_returns_false():
+        # '.' нь '@'-ийн ӨМНӨ талд байгаа нь тооцогдохгүй. Унах төлөвтэй
+>       assert is_valid_email("a.b@c") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('a.b@c')
+
+tests_ai/test_validators.py:81: AssertionError
+___________ test_email_R2_error_trailing_at_no_domain_returns_false ____________
+
+    def test_email_R2_error_trailing_at_no_domain_returns_false():
+>       assert is_valid_email("user@") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('user@')
+
+tests_ai/test_validators.py:85: AssertionError
+______________ test_email_R3_error_empty_local_part_returns_false ______________
+
+    def test_email_R3_error_empty_local_part_returns_false():
+        # Код локал хэсгийг шалгадаггүй тул унах төлөвтэй
+>       assert is_valid_email("@b.co") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@b.co')
+
+tests_ai/test_validators.py:95: AssertionError
+______ test_email_R3_error_empty_local_part_with_subdomain_returns_false _______
+
+    def test_email_R3_error_empty_local_part_with_subdomain_returns_false():
+>       assert is_valid_email("@mail.example.com") is False
+E       AssertionError: assert True is False
+E        +  where True = is_valid_email('@mail.example.com')
+
+tests_ai/test_validators.py:99: AssertionError
+=========================== short test summary info ============================
+FAILED tests_ai/test_validators.py::test_email_R1_boundary_two_at_signs_returns_false
+FAILED tests_ai/test_validators.py::test_email_R1_error_two_at_signs_separated_returns_false
+FAILED tests_ai/test_validators.py::test_email_R1_error_many_at_signs_returns_false
+FAILED tests_ai/test_validators.py::test_email_R1_error_only_at_sign_returns_false
+FAILED tests_ai/test_validators.py::test_email_R2_error_no_dot_in_domain_returns_false
+FAILED tests_ai/test_validators.py::test_email_R2_error_dot_only_before_at_returns_false
+FAILED tests_ai/test_validators.py::test_email_R2_error_trailing_at_no_domain_returns_false
+FAILED tests_ai/test_validators.py::test_email_R3_error_empty_local_part_returns_false
+FAILED tests_ai/test_validators.py::test_email_R3_error_empty_local_part_with_subdomain_returns_false
+========================= 9 failed, 31 passed in 0.51s =========================
