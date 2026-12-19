@@ -1,0 +1,51 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/bolopoo/lab14-ai-qa/venv/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/bolopoo/lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 42 items
+
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[a@b.co] PASSED [  2%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[user@example.com] PASSED [  4%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[first.last@mail.example.org] PASSED [  7%]
+tests_ai/test_validators.py::test_email_all_rules_met_returns_true[x@y.z] PASSED [  9%]
+tests_ai/test_validators.py::test_email_R1_no_at_sign_returns_false PASSED [ 11%]
+tests_ai/test_validators.py::test_email_R1_boundary_exactly_one_at_returns_true PASSED [ 14%]
+tests_ai/test_validators.py::test_email_R1_boundary_two_at_signs_returns_false PASSED [ 16%]
+tests_ai/test_validators.py::test_email_R1_error_two_at_signs_separated_returns_false PASSED [ 19%]
+tests_ai/test_validators.py::test_email_R1_error_many_at_signs_returns_false PASSED [ 21%]
+tests_ai/test_validators.py::test_email_R1_error_only_at_sign_returns_false PASSED [ 23%]
+tests_ai/test_validators.py::test_email_R1_error_empty_string_returns_false PASSED [ 26%]
+tests_ai/test_validators.py::test_email_R2_boundary_one_dot_in_domain_returns_true PASSED [ 28%]
+tests_ai/test_validators.py::test_email_R2_boundary_multiple_dots_in_domain_returns_true PASSED [ 30%]
+tests_ai/test_validators.py::test_email_R2_error_no_dot_in_domain_returns_false PASSED [ 33%]
+tests_ai/test_validators.py::test_email_R2_error_dot_only_before_at_returns_false PASSED [ 35%]
+tests_ai/test_validators.py::test_email_R2_error_trailing_at_no_domain_returns_false PASSED [ 38%]
+tests_ai/test_validators.py::test_email_R3_boundary_single_char_local_part_returns_true PASSED [ 40%]
+tests_ai/test_validators.py::test_email_R3_error_empty_local_part_returns_false PASSED [ 42%]
+tests_ai/test_validators.py::test_email_R3_error_empty_local_part_with_subdomain_returns_false PASSED [ 45%]
+tests_ai/test_validators.py::test_email_R4_error_test_com_domain_returns_false PASSED [ 47%]
+tests_ai/test_validators.py::test_email_R4_error_test_com_with_dotted_local_returns_false PASSED [ 50%]
+tests_ai/test_validators.py::test_email_R4_boundary_similar_domain_not_blocked_returns_true PASSED [ 52%]
+tests_ai/test_validators.py::test_email_R4_boundary_longer_domain_ending_like_test_com_returns_true PASSED [ 54%]
+tests_ai/test_validators.py::test_password_weak_empty_string PASSED      [ 57%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_letters_and_digits PASSED [ 59%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_only_letters PASSED [ 61%]
+tests_ai/test_validators.py::test_password_weak_boundary_length_7_only_digits PASSED [ 64%]
+tests_ai/test_validators.py::test_password_weak_single_char PASSED       [ 66%]
+tests_ai/test_validators.py::test_password_medium_boundary_length_8_only_letters PASSED [ 69%]
+tests_ai/test_validators.py::test_password_medium_boundary_length_8_only_digits PASSED [ 71%]
+tests_ai/test_validators.py::test_password_medium_long_only_letters PASSED [ 73%]
+tests_ai/test_validators.py::test_password_medium_long_only_digits PASSED [ 76%]
+tests_ai/test_validators.py::test_password_medium_only_uppercase_letters_no_digit PASSED [ 78%]
+tests_ai/test_validators.py::test_password_medium_error_symbols_only_no_digit_no_letter PASSED [ 80%]
+tests_ai/test_validators.py::test_password_medium_letters_and_symbols_without_digit PASSED [ 83%]
+tests_ai/test_validators.py::test_password_medium_digits_and_symbols_without_letter PASSED [ 85%]
+tests_ai/test_validators.py::test_password_strong_boundary_length_8_letters_and_digits PASSED [ 88%]
+tests_ai/test_validators.py::test_password_strong_boundary_length_8_digit_first_then_letters PASSED [ 90%]
+tests_ai/test_validators.py::test_password_strong_mixed_case_and_digits_long PASSED [ 92%]
+tests_ai/test_validators.py::test_password_strong_with_symbols_letters_and_digit PASSED [ 95%]
+tests_ai/test_validators.py::test_email_R2_ambiguous_leading_dot_domain_accepted_by_literal_spec PASSED [ 97%]
+tests_ai/test_validators.py::test_email_R4_ambiguous_uppercase_test_com_rejected PASSED [100%]
+
+============================== 42 passed in 0.23s ==============================

@@ -224,3 +224,13 @@ def test_password_strong_with_symbols_letters_and_digit():
 #                str.isdigit() нь "²"-ийг ч тоо гэж тооцдог. Тодорхойгүй.
 #  - Хоосон зай бүхий нууц үг ("abc 1234"): тусгай тэмдэгтийн дүрэм байхгүй.
 #  - None / str биш оролт: хүлээгдэх үйлдэл тодорхойгүй.
+
+
+def test_email_R2_ambiguous_leading_dot_domain_accepted_by_literal_spec():
+    # Тодорхойгүй: Дүрэм 2 үгчлэн "дор хаяж нэг '.'"; биелж байгаа тул True
+    assert is_valid_email("a@.com") is True
+
+
+def test_email_R4_ambiguous_uppercase_test_com_rejected():
+    # Тодорхойгүй: домэйн том жижгийг ялгадаггүй тул TEST.COM = test.com
+    assert is_valid_email("A@TEST.COM") is False
