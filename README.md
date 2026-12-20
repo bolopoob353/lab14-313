@@ -4,6 +4,7 @@
 Оюутны код: B222270050
 
 ##Орчин
+
 bolopoo@Ubuntu:~/lab14-ai-qa$ python3 --version
 Python 3.14.4
 bolopoo@Ubuntu:~/lab14-ai-qa$ npx playwright --version
